@@ -67,6 +67,24 @@ _Not yet documented — repository is empty._
 - Commit with clear, descriptive messages.
 - Do not open pull requests unless explicitly asked.
 
+## Handoff protocol (Claude ⇄ Codex)
+
+This repo is worked on by both Claude Code and Codex CLI. When the user says
+**"hand over" / "handover" / "hand off"**, or when a session starts and
+`HANDOFF.md` shows `Status: READY`, follow the protocol in
+[`HANDOFF.md`](HANDOFF.md). Summary: commit + push everything before handing
+off, write the baton into HANDOFF.md, and when picking up, read it first and
+continue from its "Next steps" without re-litigating recorded decisions.
+Codex's own instructions live in `AGENTS.md`.
+
+## Installed tooling
+
+- **impeccable** (frontend design skill): `.claude/skills/impeccable` for
+  Claude Code, `.agents/skills/impeccable` + `.codex/hooks.json` for Codex.
+- **claude-mem** (persistent memory plugin): enabled project-wide via
+  `.claude/settings.json`; Claude Code–side only. Anything the other agent
+  needs must be in code, commits, or `HANDOFF.md`.
+
 ## Notes for future updates
 
 When this repository gains real content, an assistant should:
